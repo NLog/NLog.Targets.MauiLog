@@ -72,14 +72,11 @@ public class MauiLogConfigurationTests
     {
         // Arrange
         using var logFactory = new LogFactory();
-        var target = new ConsoleDebuggerTarget
+        var consoleTarget = new ConsoleDebuggerTarget
         {
             Header = Layout.FromString("header"),
             Footer = Layout.FromString("footer")
         };
-        var loggingConfiguration = new LoggingConfiguration();
-        loggingConfiguration.AddTarget("maui", target);
-        loggingConfiguration.AddRuleForAllLevels(target);
 
         using var output = new StringWriter();
         var originalOutput = Console.Out;
@@ -87,7 +84,7 @@ public class MauiLogConfigurationTests
         {
             // Act
             Console.SetOut(output);
-            logFactory.Configuration = loggingConfiguration;
+            logFactory.Setup().LoadConfiguration(cfg => cfg.ForLogger().WriteTo(consoleTarget));
             logFactory.GetLogger("unit-test").Info("message");
             logFactory.Shutdown();
         }
