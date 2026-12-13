@@ -80,9 +80,9 @@ public class NativeTargetTests
             Header = Layout.FromString("header"),
             Footer = Layout.FromString("footer")
         };
-        logFactory.Setup().LoadConfiguration(cfg => cfg.ForLogger().WriteTo(target));
 
         // Act
+        logFactory.Setup().LoadConfiguration(cfg => cfg.ForLogger().WriteTo(target));
         logFactory.GetLogger("unit-test").Info("body");
         logFactory.Shutdown();
 
@@ -121,9 +121,9 @@ public class NativeTargetTests
             Header = Layout.FromString("header"),
             Footer = Layout.FromString("footer")
         };
-        logFactory.Setup().LoadConfiguration(cfg => cfg.ForLogger().WriteTo(target));
 
         // Act
+        logFactory.Setup().LoadConfiguration(cfg => cfg.ForLogger().WriteTo(target));
         logFactory.GetLogger("unit-test").Info("body");
         logFactory.Shutdown();
 
